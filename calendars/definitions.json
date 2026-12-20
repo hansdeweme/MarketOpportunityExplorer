@@ -1,0 +1,26 @@
+[
+  {
+    "name": "US regular sessions 2026",
+    "calendar": "US_REGULAR_EQUITIES_2026",
+    "file": "calendars/us_regular_sessions_2026.csv",
+    "source": "https://www.nyse.com/trade/hours-calendars; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "coverage_start_utc": "2026-01-01T00:00:00+00:00",
+    "coverage_end_utc": "2027-01-01T00:00:00+00:00"
+  },
+  {
+    "name": "US regular sessions 2027",
+    "calendar": "US_REGULAR_EQUITIES_2027",
+    "file": "calendars/us_regular_sessions_2027.csv",
+    "source": "https://www.nyse.com/trade/hours-calendars; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "coverage_start_utc": "2027-01-01T00:00:00+00:00",
+    "coverage_end_utc": "2028-01-01T00:00:00+00:00"
+  },
+  {
+    "name": "US regular sessions 2026\u20132027",
+    "calendar": "US_REGULAR_EQUITIES_2026_2027",
+    "file": "calendars/us_regular_sessions_2026_2027.csv",
+    "source": "https://www.nyse.com/trade/hours-calendars; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "coverage_start_utc": "2026-01-01T00:00:00+00:00",
+    "coverage_end_utc": "2028-01-01T00:00:00+00:00"
+  }
+]

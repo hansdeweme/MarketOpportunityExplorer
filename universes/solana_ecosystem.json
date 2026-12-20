@@ -1,0 +1,228 @@
+{
+  "id": "solana_ecosystem",
+  "name": "Solana Ecosystem",
+  "benchmark": "SOL",
+  "horizons": [
+    1,
+    7,
+    30,
+    90
+  ],
+  "primary_horizon": 7,
+  "lookback_days": 126,
+  "instruments": [
+    {
+      "symbol": "SOL",
+      "provider": "binance",
+      "market": "SOLUSDT",
+      "csv": "data/prices/solana_ecosystem/SOL.csv",
+      "metadata": {
+        "name": "Solana",
+        "role": "benchmark",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "JUP",
+      "provider": "binance",
+      "market": "JUPUSDT",
+      "csv": "data/prices/solana_ecosystem/JUP.csv",
+      "metadata": {
+        "name": "Jupiter",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "RAY",
+      "provider": "binance",
+      "market": "RAYUSDT",
+      "csv": "data/prices/solana_ecosystem/RAY.csv",
+      "metadata": {
+        "name": "Raydium",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "JTO",
+      "provider": "binance",
+      "market": "JTOUSDT",
+      "csv": "data/prices/solana_ecosystem/JTO.csv",
+      "metadata": {
+        "name": "Jito",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "BONK",
+      "provider": "binance",
+      "market": "BONKUSDT",
+      "csv": "data/prices/solana_ecosystem/BONK.csv",
+      "metadata": {
+        "name": "Bonk",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "WIF",
+      "provider": "binance",
+      "market": "WIFUSDT",
+      "csv": "data/prices/solana_ecosystem/WIF.csv",
+      "metadata": {
+        "name": "dogwifhat",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "PUMP",
+      "provider": "binance",
+      "market": "PUMPUSDT",
+      "csv": "data/prices/solana_ecosystem/PUMP.csv",
+      "metadata": {
+        "name": "Pump.fun",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "BOME",
+      "provider": "binance",
+      "market": "BOMEUSDT",
+      "csv": "data/prices/solana_ecosystem/BOME.csv",
+      "metadata": {
+        "name": "Book of Meme",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "FARTCOIN",
+      "provider": "coinbase",
+      "market": "FARTCOIN-USD",
+      "csv": "data/prices/solana_ecosystem/FARTCOIN.csv",
+      "metadata": {
+        "name": "Fartcoin",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "HNT",
+      "provider": "coinbase",
+      "market": "HNT-USD",
+      "csv": "data/prices/solana_ecosystem/HNT.csv",
+      "metadata": {
+        "name": "Helium",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "BMT",
+      "provider": "binance",
+      "market": "BMTUSDT",
+      "csv": "data/prices/solana_ecosystem/BMT.csv",
+      "metadata": {
+        "name": "Bubblemaps",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    },
+    {
+      "symbol": "PENGU",
+      "provider": "binance",
+      "market": "PENGUUSDT",
+      "csv": "data/prices/solana_ecosystem/PENGU.csv",
+      "metadata": {
+        "name": "Pudgy Penguins",
+        "role": "constituent",
+        "asset_class": "crypto",
+        "quote_currency": "USDT",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      }
+    }
+  ],
+  "analytical_currency": "USD",
+  "correlation_window": 20,
+  "conversions": [
+    {
+      "symbol": "FX_USDT_USD",
+      "provider": "coinbase",
+      "market": "USDT-USD",
+      "from_currency": "USDT",
+      "metadata": {
+        "asset_class": "crypto",
+        "base_asset": "USDT",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "24/7-UTC",
+        "volume_denomination": "base_asset",
+        "source_acquired_at_utc": "2026-12-19T13:47:28.069197+00:00"
+      },
+      "csv": "data/prices/solana_ecosystem/FX_USDT_USD.csv"
+    }
+  ],
+  "offline_cutoff_utc": "2026-12-19T13:46:57.064087+00:00"
+}

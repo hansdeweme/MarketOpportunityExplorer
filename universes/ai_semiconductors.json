@@ -1,0 +1,136 @@
+{
+  "id": "ai_semiconductors",
+  "name": "AI Semiconductor Sector",
+  "benchmark": "SPY",
+  "horizons": [
+    1,
+    5,
+    20,
+    60
+  ],
+  "primary_horizon": 5,
+  "lookback_days": 210,
+  "schedule": {
+    "file": "calendars/us_regular_sessions_2026_2027.csv",
+    "source": "https://www.nyse.com/trade/hours-calendars; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "coverage_start_utc": "2026-01-01T00:00:00+00:00",
+    "coverage_end_utc": "2028-01-01T00:00:00+00:00"
+  },
+  "instruments": [
+    {
+      "symbol": "SPY",
+      "provider": "yahoo",
+      "market": "SPY",
+      "csv": "data/prices/ai_semiconductors/SPY.csv",
+      "metadata": {
+        "name": "SPDR S&P 500 ETF Trust",
+        "role": "benchmark",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "provider": "yahoo",
+      "market": "NVDA",
+      "csv": "data/prices/ai_semiconductors/NVDA.csv",
+      "metadata": {
+        "name": "NVIDIA",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "AMD",
+      "provider": "yahoo",
+      "market": "AMD",
+      "csv": "data/prices/ai_semiconductors/AMD.csv",
+      "metadata": {
+        "name": "Advanced Micro Devices",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "AVGO",
+      "provider": "yahoo",
+      "market": "AVGO",
+      "csv": "data/prices/ai_semiconductors/AVGO.csv",
+      "metadata": {
+        "name": "Broadcom",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "MU",
+      "provider": "yahoo",
+      "market": "MU",
+      "csv": "data/prices/ai_semiconductors/MU.csv",
+      "metadata": {
+        "name": "Micron Technology",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "MRVL",
+      "provider": "yahoo",
+      "market": "MRVL",
+      "csv": "data/prices/ai_semiconductors/MRVL.csv",
+      "metadata": {
+        "name": "Marvell Technology",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    },
+    {
+      "symbol": "ARM",
+      "provider": "yahoo",
+      "market": "ARM",
+      "csv": "data/prices/ai_semiconductors/ARM.csv",
+      "metadata": {
+        "name": "Arm Holdings",
+        "role": "constituent",
+        "asset_class": "equity",
+        "quote_currency": "USD",
+        "price_basis": "raw",
+        "calendar": "US_REGULAR_EQUITIES_2026_2027",
+        "volume_denomination": "shares",
+        "source_acquired_at_utc": "2026-12-19T12:34:29.792062+00:00"
+      }
+    }
+  ],
+  "correlation_window": 20,
+  "calendar_coverage_policy": "require_requested_window",
+  "offline_cutoff_utc": "2026-12-19T12:34:25.817367+00:00"
+}
