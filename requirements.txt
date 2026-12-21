@@ -1,4 +1,4 @@
-./packages/hdw_market_data-0.2.0-py3-none-any.whl
+hdw-market-data==0.2.0
 hdw-crypto-data==0.7.0
 hdw-stock-data==0.1.0
 hdw-ta==0.1.0
