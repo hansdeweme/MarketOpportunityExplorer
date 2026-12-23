@@ -12,3 +12,7 @@ build/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+
+.layout-validation/
+.local/
+tests/tmp*/

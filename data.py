@@ -1,4 +1,5 @@
 """Caller-owned universes and acquisition using installed market-data contracts."""
+import copy
 from dataclasses import asdict
 from datetime import datetime, timezone
 import hashlib
@@ -56,6 +57,8 @@ def validate_universe(value):
     correlation_window=value.get('correlation_window',20)
     if type(correlation_window) is not int or not 5 <= correlation_window <= 365:
         raise ValueError('Correlation window must be 5–365 completed sessions')
+    if value.get('candle_reconstruction') not in [None,COINBASE_RECONSTRUCTION]:
+        raise ValueError('Unknown candle reconstruction policy')
     conversions=value.get('conversions',[])
     if conversions and not value.get('analytical_currency'):
         raise ValueError('Currency conversion requires an explicit analytical_currency')
@@ -136,6 +139,33 @@ def read_schedule(universe, base, cutoff):
         raise ValueError('No scheduled bars in the requested lookback')
     schedule.update(coverage_start_utc=window_start, bars=bars)
     return bars, schedule
+
+
+COINBASE_RECONSTRUCTION = 'coinbase-isolated-hour-linear-ohlc-v1'
+
+
+def reconstruct_coinbase_frame(frame, entry, cutoff, policy):
+    """Estimate isolated internal hourly gaps only; never invent trading volume."""
+    if policy != COINBASE_RECONSTRUCTION or entry['provider'] != 'coinbase' or frame.empty:
+        return frame, []
+    step=pd.Timedelta(hours=1);original=frame.copy();evidence=[]
+    missing=pd.date_range(original.index.min(),original.index.max(),freq='h').difference(original.index)
+    for stamp in missing:
+        left,right=stamp-step,stamp+step
+        if left not in original.index or right not in original.index or right+step>utc_timestamp(cutoff):continue
+        if left.normalize()!=stamp.normalize() or right.normalize()!=stamp.normalize():continue
+        prices=original.loc[[left,right],['open','high','low','close']]
+        if not np.isfinite(prices.to_numpy(dtype=float)).all() or not (prices>0).all().all():continue
+        values=prices.mean()
+        frame=frame.copy();frame.loc[stamp,['open','high','low','close']]=values
+        evidence.append({'timestamp_utc':stamp.isoformat(),'left_utc':left.isoformat(),'right_utc':right.isoformat(),
+            'method':COINBASE_RECONSTRUCTION,'estimated_ohlc':plain(values.to_dict()),'volume':None,
+            'label':'Missing Coinbase candle: '+stamp.strftime('%d %b, %H:%M UTC')+' Reconstructed'})
+    if evidence:
+        # Analytics use OHLC only. Real provider volumes remain in raw inputs;
+        # omit volume from this analytical series rather than fabricate it.
+        frame=frame.sort_index().drop(columns=['volume'],errors='ignore')
+    return frame,evidence
 
 
 def load_data(universe, base, cutoff, *, live=False, cancel=None, sources=None):
@@ -241,6 +271,8 @@ def load_data(universe, base, cutoff, *, live=False, cancel=None, sources=None):
             completed = bars.index[bars.close_utc <= cutoff]
             frame = inside.loc[inside.index.isin(completed)].copy()
             provenance['excluded_outside_window_or_incomplete_rows'] = len(raw) - len(frame)
+            frame,reconstruction=reconstruct_coinbase_frame(frame,entry,cutoff,universe.get('candle_reconstruction'))
+            if reconstruction:provenance['reconstruction']=reconstruction
             status = validate_candle_grid(frame, interval='1h', as_of=cutoff, provider=spec.provider,
                 market_metadata={**spec.metadata, 'timestamp_meaning': 'bar_open'},
                 expected_schedule=schedule if spec.metadata['asset_class'] == 'equity' else None)
@@ -265,7 +297,7 @@ def retained_data(record):
     """Rehydrate recorded raw inputs and exact calendar without provider/file reads."""
     from hdw_market_data.models import DataSourceStatus
     u=record['universe'];cutoff=utc_timestamp(record['cutoff_utc'])
-    provenance=record['provenance'];histories={};statuses={};metadata=provenance['metadata']
+    provenance=record['provenance'];histories={};statuses={};metadata=copy.deepcopy(provenance['metadata'])
     all_frames={}
     for symbol,raw in provenance['inputs'].items():
         frame=pd.DataFrame(raw['ohlcv'],index=pd.DatetimeIndex([utc_timestamp(t) for t in raw['open_utc']]))
@@ -280,6 +312,12 @@ def retained_data(record):
         frame=all_frames.get(s,pd.DataFrame(columns=['open','high','low','close','volume'],index=pd.DatetimeIndex([],tz='UTC'))).copy()
         frame=frame.loc[frame.index.isin(completed)]
         if status['status'] in ['ERROR','MISSING','INVALID_DATA']:frame=frame.iloc[:0]
+        frame,reconstruction=reconstruct_coinbase_frame(frame,entry,cutoff,u.get('candle_reconstruction'))
+        if reconstruction:
+            metadata[s].setdefault('provenance',{})['reconstruction']=reconstruction
+            status=plain(asdict(validate_candle_grid(frame,interval='1h',as_of=cutoff,provider=entry['provider'],
+                market_metadata=entry['metadata'])))
+            metadata[s]['status']=status
         histories[s]=CandleSeries(s,entry['market'],entry['provider'],'1h',frame,cutoff)
         # Preserve provider status and original diagnostic; no reclassification of old payloads.
         statuses[s]=DataSourceStatus(**status)

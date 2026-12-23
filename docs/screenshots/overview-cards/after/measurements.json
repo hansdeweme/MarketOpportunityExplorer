@@ -1,0 +1,206 @@
+[
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 0,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 137,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 1,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 159,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 2,
+    "card_height": 78,
+    "popup": [
+      360,
+      82
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 167,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 0,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 137,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 1,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 159,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "solana_ecosystem",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 2,
+    "card_height": 78,
+    "popup": [
+      360,
+      82
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 167,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 0,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 137,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 1,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 159,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1280,
+      800
+    ],
+    "card": 2,
+    "card_height": 78,
+    "popup": [
+      360,
+      82
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 167,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 0,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 137,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 1,
+    "card_height": 78,
+    "popup": [
+      360,
+      65
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 159,
+    "geometry_stable": true
+  },
+  {
+    "portfolio": "ai_semiconductors",
+    "window": [
+      1440,
+      960
+    ],
+    "card": 2,
+    "card_height": 78,
+    "popup": [
+      360,
+      82
+    ],
+    "popup_class": "QLabel",
+    "popup_font": 13,
+    "tooltip_length": 167,
+    "geometry_stable": true
+  }
+]

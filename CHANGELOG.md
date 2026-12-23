@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## Unreleased
+
+- Explicit research-portfolio selection, saved-observation workflows and history browsing.
+- Dark Explorer styling, compact overview cards and bounded mouse/keyboard help.
+- Dedicated analytical subtabs, clearer coverage/reconstruction evidence and chart controls.
+- Focused offline numerical, evidence, workflow and GUI regression tests.
+- Organized design notes and visual validation evidence; excluded local reference archives and exports.
+
 ## 0.1.0
 
 Initial standalone source release preparation.
